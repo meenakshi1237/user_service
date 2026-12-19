@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: user_management
+
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/user_magagement
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+jwt:
+  secret: ${JWT_SECRET:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+  expiration: 900000
+
+
+server:
+  port: 8081
+
+services:
+  notification:
+    url: ${NOTIFICATION_URL:http://localhost:8082}
+
+
+servora:
+  security:
+    internal-api-key: A0P!K#Y@0Rhty@
