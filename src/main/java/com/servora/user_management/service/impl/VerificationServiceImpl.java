@@ -11,7 +11,6 @@ import com.servora.user_management.entiry.OtpVerification;
 import com.servora.user_management.feignclient.NotificationService;
 import com.servora.user_management.mapper.OtpVerificationMapper;
 import com.servora.user_management.repo.VerificationRepo;
-import com.servora.user_management.service.UserService;
 import com.servora.user_management.service.VerificationService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -24,7 +23,6 @@ import java.time.OffsetDateTime;
 public class VerificationServiceImpl implements VerificationService {
 
     private final VerificationRepo verificationRepo;
-    private final UserService userService;
     private final OtpVerificationMapper otpVerificationMapper;
     private final NotificationService notificationService;
 
@@ -32,10 +30,9 @@ public class VerificationServiceImpl implements VerificationService {
     private static final SecureRandom secureRandom = new SecureRandom();
 
     public VerificationServiceImpl(VerificationRepo verificationRepo,
-                                   UserService userService, OtpVerificationMapper otpVerificationMapper,
+                                   OtpVerificationMapper otpVerificationMapper,
                                    NotificationService notificationService){
         this.verificationRepo=verificationRepo;
-        this.userService=userService;
         this.otpVerificationMapper=otpVerificationMapper;
         this.notificationService=notificationService;
     }
@@ -75,6 +72,7 @@ public class VerificationServiceImpl implements VerificationService {
                 ()->notificationService.sendEmail(emailRequest),
                 "sendingRequestToSendEmail"
         );
+        //need to change it to kafka
     }
 
     @Override
